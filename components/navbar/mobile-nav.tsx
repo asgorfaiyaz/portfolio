@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight, Terminal, FileText } from "lucide-react";
+import { Menu, X, Terminal, ExternalLink } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { NAV_ITEMS, type NavItem } from "./nav-links";
 import { cn } from "@/lib/utils";
@@ -137,21 +137,20 @@ export function MobileNav({ activeSection }: MobileNavProps) {
 
         {/* Mobile Action CTAs */}
         <div className="mt-6 flex flex-col gap-2 pt-4 border-t border-border-subtle">
-          <Button
-            type="button"
-            variant="default"
-            size="default"
-            onClick={() => {
-              setIsOpen(false);
-              alert(
-                "My resume is currently being updated with recent Next.js 16 projects and will be available shortly! In the meantime, feel free to reach out via the contact section."
-              );
-            }}
-            className="w-full justify-center gap-2 font-medium cursor-pointer"
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setIsOpen(false)}
+            className={buttonVariants({
+              variant: "default",
+              size: "default",
+              className: "w-full justify-center gap-2 font-medium",
+            })}
           >
-            <FileText className="size-4" />
-            <span>View Resume</span>
-          </Button>
+            <ExternalLink className="size-4" />
+            <span>Resume</span>
+          </a>
 
           <Link
             href={isHomePage ? "#contact" : "/#contact"}

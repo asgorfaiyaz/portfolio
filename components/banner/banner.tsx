@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Terminal } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import portraitImg from "@/public/images/transparent-bg-main.png";
 
 function Banner() {
   return (
@@ -89,20 +88,19 @@ function Banner() {
           </div>
         </div>
 
-        {/* Right Column: Aligned Image with Soft Black Fade Effect at the bottom */}
+        {/* Portrait */}
         <div className="relative flex items-center justify-center lg:justify-end lg:col-span-5">
-          <div className="relative w-full max-w-sm sm:max-w-md lg:max-w-lg">
-            <Image
-              src={portraitImg}
-              alt="Faiyaz - Full Stack Developer"
-              priority
-              className="w-full h-auto object-contain object-bottom mask-[linear-gradient(to_bottom,black_65%,transparent_100%)]"
-            />
-            {/* Smooth dark gradient fade to blend the bottom edge seamlessly into the background */}
-            <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-36 bg-linear-to-t from-background via-background/80 to-transparent"
-              aria-hidden="true"
-            />
+          <div className="group relative aspect-square w-[min(100%,20rem)] rounded-full border border-border/80 bg-surface-raised p-2 shadow-2xl ring-1 ring-foreground/10 sm:w-80 lg:w-full lg:max-w-md">
+            <div className="absolute inset-2 overflow-hidden rounded-full">
+              <Image
+                src="/images/profile-02.JPG"
+                alt="Portrait of Faiyaz"
+                fill
+                sizes="(max-width: 639px) 92vw, (max-width: 1023px) 320px, 448px"
+                priority
+                className="rounded-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
+              />
+            </div>
           </div>
         </div>
       </div>

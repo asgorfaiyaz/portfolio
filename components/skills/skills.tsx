@@ -1,12 +1,35 @@
 import { Badge } from "@/components/ui/badge";
 import {
   Boxes,
+  Code2,
   Database,
   Layers,
   Server,
   ShieldCheck,
+  Sparkles,
   Terminal,
+  Workflow,
+  Zap,
 } from "lucide-react";
+import {
+  SiBetterauth,
+  SiClerk,
+  SiDrizzle,
+  SiEslint,
+  SiExpress,
+  SiGit,
+  SiMongodb,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPostgresql,
+  SiReact,
+  SiRedux,
+  SiShadcnui,
+  SiStripe,
+  SiTailwindcss,
+  SiTanstack,
+  SiTypescript,
+} from "react-icons/si";
 
 interface SkillCategory {
   id: string;
@@ -85,6 +108,36 @@ const SKILL_CATEGORIES: SkillCategory[] = [
   },
 ];
 
+const SKILL_ICONS: Record<
+  string,
+  React.ComponentType<{ className?: string }>
+> = {
+  "Next.js 16 (App Router)": SiNextdotjs,
+  React: SiReact,
+  TypeScript: SiTypescript,
+  "Tailwind CSS": SiTailwindcss,
+  "shadcn/ui": SiShadcnui,
+  "TanStack Query": SiTanstack,
+  Zustand: Layers,
+  "Redux / RTK Query": SiRedux,
+  "Node.js": SiNodedotjs,
+  "Express.js": SiExpress,
+  "Drizzle ORM": SiDrizzle,
+  "Stripe Payments": SiStripe,
+  "RESTful APIs": Code2,
+  "Server Actions": Workflow,
+  PostgreSQL: SiPostgresql,
+  MongoDB: SiMongodb,
+  "Relational Schema Design": Database,
+  "CRUD Architectures": Boxes,
+  "Better Auth": SiBetterauth,
+  Clerk: SiClerk,
+  "Git & GitHub": SiGit,
+  "AI-Assisted Development": Sparkles,
+  Turbopack: Zap,
+  "ESLint / TypeScript 5": SiEslint,
+};
+
 const CORE_STACK_PILLARS = [
   {
     label: "PERN & MERN Stacks",
@@ -155,14 +208,19 @@ export function Skills() {
 
                 {/* Skill Pills */}
                 <div className="mt-6 flex flex-wrap gap-2 pt-4 border-t border-border-subtle">
-                  {category.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="inline-flex items-center rounded-lg border border-border/80 bg-surface-raised/70 px-2.5 py-1 font-mono text-xs text-foreground transition-colors group-hover:border-border hover:bg-surface-overlay"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+                  {category.skills.map((skill) => {
+                    const SkillIcon = SKILL_ICONS[skill] ?? Code2;
+
+                    return (
+                      <span
+                        key={skill}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-surface-raised/70 px-2.5 py-1 font-mono text-xs text-foreground transition-colors group-hover:border-border hover:bg-surface-overlay"
+                      >
+                        <SkillIcon className="size-3.5 shrink-0 text-foreground-subtle" />
+                        {skill}
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
             );
