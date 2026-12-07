@@ -1,27 +1,88 @@
-import { Film, Rocket, Sparkles, Terminal } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Clapperboard, Terminal } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
-const HIGHLIGHT_CARDS = [
+interface Fact {
+  label: string;
+  value: string;
+  live?: boolean;
+}
+
+const FACTS: Fact[] = [
   {
-    icon: Sparkles,
-    tag: "Modern Workflow",
-    title: "AI-Assisted Engineering",
-    description:
-      "Leveraging cutting-edge AI tools to accelerate shipping cycles while maintaining clean, maintainable architecture.",
+    label: "Experience",
+    value: "About two years, self-taught then trained",
   },
   {
-    icon: Rocket,
-    tag: "Current Goal",
-    title: "Open to Opportunities",
-    description:
-      "Actively seeking Full Stack or Frontend roles to build impactful products and learn alongside senior engineers.",
+    label: "Core stack",
+    value: "PERN & MERN \u00b7 TypeScript",
   },
   {
-    icon: Film,
-    tag: "Beyond Code",
-    title: "Movies, Series & Fluency",
-    description:
-      "I love watching movies and TV series — they are literally helping me become fluent and expressive in English.",
+    label: "Training",
+    value: "Programming Hero, Level 1 then Level 2",
+  },
+  {
+    label: "Learning now",
+    value: "Docker \u00b7 AI agents \u00b7 Claude Code",
+  },
+  {
+    label: "Daily practice",
+    value: "10 to 12 hours a day, consistently",
+  },
+  {
+    label: "Availability",
+    value: "Full-stack or backend, remote-friendly",
+    live: true,
+  },
+];
+
+interface JourneyStep {
+  phase: string;
+  title: string;
+  detail: string;
+  current?: boolean;
+}
+
+const JOURNEY: JourneyStep[] = [
+  {
+    phase: "Year one",
+    title: "Self-taught on YouTube",
+    detail:
+      "Free tutorials and small builds, guided by Web Dev Simplified and JavaScript Mastery.",
+  },
+  {
+    phase: "One year in",
+    title: "Programming Hero, Level 1",
+    detail:
+      "Five months of full-stack MERN training, completed with hands-on project work.",
+  },
+  {
+    phase: "Most recently",
+    title: "Level 2, AI Engineering",
+    detail:
+      "Advanced full-stack architecture and AI-assisted engineering, roughly two months in.",
+  },
+  {
+    phase: "Now",
+    title: "Building and applying",
+    detail:
+      "Learning Docker and AI agents while looking for a first full-time role.",
+    current: true,
+  },
+];
+
+const PROFILE_LINKS = [
+  {
+    label: "GitHub",
+    href: "https://github.com/asgorfaiyaz",
+    Icon: FaGithub,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/asgorfaiyaz",
+    Icon: FaLinkedin,
   },
 ];
 
@@ -29,108 +90,164 @@ export function About() {
   return (
     <section id="about" className="border-t border-border/60 py-10 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Tag & Heading */}
+        {/* Section Header */}
         <div className="max-w-3xl space-y-4">
           <Badge
             variant="outline"
             className="border-border bg-surface-raised/80 px-3 py-1 text-xs text-foreground-muted"
           >
             <Terminal className="size-3.5 text-foreground-subtle" />
-            <span>01 / About Me</span>
+            <span>01 / About</span>
           </Badge>
 
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl sm:leading-[1.15]">
-            Bridging frontend craftsmanship with robust backend architecture.
+            Self-taught first. Trained second. Building ever since.
           </h2>
 
           <p className="text-lg text-foreground-muted leading-relaxed">
-            I am a Full Stack Developer who loves turning complex product
-            requirements into clean, type-safe, and scalable web applications.
+            Almost two years of learning, two bootcamps, and thousands of hours
+            of practice. Here is where that stands.
           </p>
         </div>
 
-        {/* Content Grid: Narrative Story + Bento Highlights */}
-        <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Narrative Story (7 cols) */}
-          <div className="space-y-6 text-base text-foreground-muted leading-relaxed lg:col-span-7">
-            <p>
-              My engineering journey is grounded in continuous building. Having
-              developed{" "}
-              <span className="font-semibold text-foreground">
-                10+ full-stack projects
-              </span>
-              , I don&apos;t just write code to make things work on surface
-              level—I focus on how real-world production web applications are
-              structured, maintained, and scaled.
+        {/* Narrative + Fact Sheet */}
+        <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="max-w-2xl space-y-5 lg:col-span-7">
+            <p className="text-base text-foreground-muted leading-relaxed sm:text-lg">
+              My path didn&apos;t start with a computer science degree. Almost
+              two years ago I began learning web development from free
+              tutorials, with Web Dev Simplified and JavaScript Mastery as my
+              first teachers. I spent a full year teaching myself before
+              enrolling anywhere, and that year gave me the skill I lean on
+              most: learning quickly, without someone standing over my shoulder.
             </p>
 
-            <p>
-              I specialize in the{" "}
-              <span className="font-semibold text-foreground">PERN</span> and{" "}
-              <span className="font-semibold text-foreground">MERN</span> stacks
-              with{" "}
-              <span className="font-semibold text-foreground">TypeScript</span>{" "}
-              across the entire stack. From building reactive, accessible user
-              interfaces with Next.js, React, and Tailwind CSS, to designing
-              relational databases with PostgreSQL and Drizzle ORM, I prioritize
-              reliability, performance, and clean developer experience.
+            <p className="text-base text-foreground-muted leading-relaxed sm:text-lg">
+              Then came Programming Hero&apos;s Level 1 Full-Stack bootcamp,
+              five months of MERN training and project work. I&apos;m now
+              partway through Level 2: AI Engineering, going deeper into
+              full-stack architecture and AI-assisted development. Alongside it,
+              I&apos;m learning Docker and using Claude Code daily, treating AI
+              as part of a modern workflow rather than a shortcut around the
+              fundamentals.
             </p>
 
-            <p>
-              Beyond traditional development, I actively embrace{" "}
-              <span className="font-semibold text-foreground">
-                AI-assisted workflows
-              </span>{" "}
-              to test hypotheses, iterate on architecture, and ship web
-              applications significantly faster, all while continually refining
-              my communication and teamwork skills.
-            </p>
+            <figure className="border-l-2 border-border pl-5 pt-1">
+              <blockquote className="text-base font-medium leading-relaxed text-foreground sm:text-lg">
+                &ldquo;I can add value from day one, not because of what I
+                already know, but because of how fast I learn and how
+                consistently I show up.&rdquo;
+              </blockquote>
+            </figure>
 
-            {/* Passion / English Fluency Highlight Block */}
-            <div className="rounded-2xl border border-border bg-card/60 p-5 backdrop-blur-xs">
-              <div className="flex items-center gap-2.5 text-xs font-mono font-semibold uppercase tracking-wider text-foreground">
-                <Film className="size-4 text-status-online" />
-                <span>Personal Passion &amp; Communication</span>
-              </div>
-              <p className="mt-2 text-sm text-foreground-muted leading-relaxed">
-                Outside of engineering,{" "}
-                <span className="font-semibold text-foreground">
-                  I love watching movies and TV series
-                </span>
-                —they are literally helping me become fluent and articulate in English,
-                enabling me to collaborate naturally with international and remote teams.
+            <div className="space-y-2 border-t border-border-subtle pt-5">
+              <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-foreground-subtle">
+                <Clapperboard className="size-3.5" />
+                Off the clock
+              </p>
+              <p className="text-sm text-foreground-muted leading-relaxed">
+                Outside of engineering, I love movies and TV series. Watching
+                them regularly has made me fluent and articulate in English,
+                which lets me collaborate naturally with international and
+                remote teams.
               </p>
             </div>
           </div>
 
-          {/* Right Column: Bento Highlight Cards (5 cols) */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-            {HIGHLIGHT_CARDS.map((card) => {
-              const Icon = card.icon;
-              return (
-                <div
-                  key={card.title}
-                  className="group relative rounded-2xl border border-border bg-card/60 p-5 backdrop-blur-xs transition-all duration-300 hover:border-border-hover hover:bg-surface-raised/40"
-                >
-                  <div className="flex items-center justify-between pb-3">
-                    <span className="rounded-lg border border-border/80 bg-surface-raised p-2 text-foreground transition-transform duration-300 group-hover:scale-105">
-                      <Icon className="size-4 text-foreground" />
-                    </span>
-                    <span className="font-mono text-[11px] text-foreground-subtle uppercase tracking-wider">
-                      {card.tag}
-                    </span>
+          {/* Fact Sheet */}
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-border bg-card/60 p-6 backdrop-blur-xs sm:p-7">
+              <div className="flex items-center justify-between border-b border-border-subtle pb-4">
+                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground-subtle">
+                  At a glance
+                </span>
+                <Terminal className="size-3.5 text-foreground-subtle/60" />
+              </div>
+
+              <dl className="divide-y divide-border-subtle">
+                {FACTS.map((fact) => (
+                  <div
+                    key={fact.label}
+                    className="flex flex-col gap-1 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
+                  >
+                    <dt className="shrink-0 pt-0.5 font-mono text-[11px] uppercase tracking-wider text-foreground-subtle">
+                      {fact.label}
+                    </dt>
+                    <dd className="text-left text-sm font-medium leading-snug text-foreground sm:text-right">
+                      {fact.live ? (
+                        <span className="inline-flex items-start gap-2 text-left">
+                          <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-status-online animate-pulse" />
+                          <span>{fact.value}</span>
+                        </span>
+                      ) : (
+                        fact.value
+                      )}
+                    </dd>
                   </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
 
-                  <h3 className="text-base font-semibold text-foreground tracking-tight">
-                    {card.title}
-                  </h3>
+        {/* Journey Rail */}
+        <div className="relative mt-16">
+          <div
+            aria-hidden="true"
+            className="absolute inset-y-2 left-0 w-px bg-border md:hidden"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-2 hidden h-px bg-border md:block"
+          />
 
-                  <p className="mt-1.5 text-xs text-foreground-muted leading-relaxed">
-                    {card.description}
-                  </p>
-                </div>
-              );
-            })}
+          <ol className="grid gap-10 md:grid-cols-4 md:gap-8">
+            {JOURNEY.map((step) => (
+              <li key={step.title} className="relative pl-6 md:pl-0 md:pt-8">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute left-0 top-2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full",
+                    step.current
+                      ? "bg-status-online ring-4 ring-status-online/15"
+                      : "bg-foreground-subtle",
+                  )}
+                />
+
+                <p className="font-mono text-[11px] uppercase tracking-wider text-foreground-subtle">
+                  {step.phase}
+                </p>
+                <h3 className="mt-2 text-base font-semibold text-foreground">
+                  {step.title}
+                </h3>
+                <p className="mt-1.5 text-sm text-foreground-muted leading-relaxed">
+                  {step.detail}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* Section Footer: Availability + Profiles */}
+        <div className="mt-12 flex flex-col gap-5 border-t border-border-subtle pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-foreground-muted">
+            Ready to bring this to a real team.
+          </p>
+
+          <div className="flex items-center gap-5">
+            {PROFILE_LINKS.map(({ label, href, Icon }) => (
+              <Link
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground-muted transition-colors hover:text-foreground"
+              >
+                <Icon className="size-3.5" />
+                <span>{label}</span>
+                <ArrowUpRight className="size-3 opacity-60 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
+            ))}
           </div>
         </div>
       </div>

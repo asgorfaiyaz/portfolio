@@ -66,14 +66,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     icon: Server,
     description:
       "Developing resilient server-side services, robust REST APIs, and third-party payment integrations.",
-    skills: [
-      "Node.js",
-      "Express.js",
-      "Drizzle ORM",
-      "Stripe Payments",
-      "RESTful APIs",
-      "Server Actions",
-    ],
+    skills: ["Node.js", "Express.js", "Stripe Payments", "RESTful APIs"],
   },
   {
     id: "database",
@@ -82,13 +75,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     icon: Database,
     description:
       "Designing relational schemas and document stores with type-safe query builders and migrations.",
-    skills: [
-      "PostgreSQL",
-      "MongoDB",
-      "Drizzle ORM",
-      "Relational Schema Design",
-      "CRUD Architectures",
-    ],
+    skills: ["PostgreSQL", "MongoDB", "Mongoose", "Drizzle ORM"],
   },
   {
     id: "auth-tools",
@@ -97,14 +84,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     icon: ShieldCheck,
     description:
       "Securing user identities and leveraging modern development environments to ship with speed.",
-    skills: [
-      "Better Auth",
-      "Clerk",
-      "Git & GitHub",
-      "AI-Assisted Development",
-      "Turbopack",
-      "ESLint / TypeScript 5",
-    ],
+    skills: ["Better Auth", "Clerk", "Git & GitHub"],
   },
 ];
 
@@ -125,33 +105,12 @@ const SKILL_ICONS: Record<
   "Drizzle ORM": SiDrizzle,
   "Stripe Payments": SiStripe,
   "RESTful APIs": Code2,
-  "Server Actions": Workflow,
   PostgreSQL: SiPostgresql,
   MongoDB: SiMongodb,
-  "Relational Schema Design": Database,
-  "CRUD Architectures": Boxes,
   "Better Auth": SiBetterauth,
   Clerk: SiClerk,
   "Git & GitHub": SiGit,
-  "AI-Assisted Development": Sparkles,
-  Turbopack: Zap,
-  "ESLint / TypeScript 5": SiEslint,
 };
-
-const CORE_STACK_PILLARS = [
-  {
-    label: "PERN & MERN Stacks",
-    detail: "Postgres / Mongo • Express • React / Next • Node",
-  },
-  {
-    label: "End-to-End Type Safety",
-    detail: "Strict TypeScript from Drizzle schema to React props",
-  },
-  {
-    label: "Production Integrations",
-    detail: "Stripe checkouts, Better Auth / Clerk sessions, TanStack caching",
-  },
-];
 
 export function Skills() {
   return (
@@ -225,29 +184,6 @@ export function Skills() {
               </div>
             );
           })}
-        </div>
-
-        {/* Core Pillars Strip */}
-        <div className="mt-8 rounded-2xl border border-border bg-surface-raised/30 p-6 sm:p-8">
-          <div className="flex items-center gap-2 pb-4 border-b border-border-subtle">
-            <Boxes className="size-4 text-foreground-subtle" />
-            <span className="font-mono text-xs font-medium uppercase tracking-wider text-foreground-subtle">
-              Architectural Focus
-            </span>
-          </div>
-
-          <div className="mt-6 grid gap-6 sm:grid-cols-3">
-            {CORE_STACK_PILLARS.map((pillar) => (
-              <div key={pillar.label} className="space-y-1">
-                <h4 className="text-sm font-semibold text-foreground">
-                  {pillar.label}
-                </h4>
-                <p className="text-xs text-foreground-muted leading-relaxed">
-                  {pillar.detail}
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

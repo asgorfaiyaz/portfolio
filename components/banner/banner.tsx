@@ -18,32 +18,25 @@ function Banner() {
             className="border-border bg-surface-raised/80 px-3 py-1 text-xs text-foreground-muted"
           >
             <Terminal className="size-3.5 text-foreground-subtle" />
-            <span>Full Stack Developer</span>
+            <span>TypeScript Developer</span>
           </Badge>
 
           <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-6xl sm:leading-[1.1]">
             Hi, I&apos;m Faiyaz.
             <br />
             <span className="text-foreground-muted font-normal">
-              In love with Next.js &amp; TypeScript.
+              Full Stack Developer.
+              <br />
+              MERN &amp; PERN.
             </span>
           </h1>
 
           <p className="max-w-2xl text-lg text-foreground-muted leading-relaxed">
-            Full Stack Developer with{" "}
-            <span className="font-semibold text-foreground">
-              10+ completed projects
-            </span>{" "}
-            built across the{" "}
-            <span className="inline-flex items-center rounded-md border border-border bg-surface-raised/90 px-2 py-0.5 font-mono text-sm font-semibold text-foreground">
-              PERN
-            </span>{" "}
-            and{" "}
-            <span className="inline-flex items-center rounded-md border border-border bg-surface-raised/90 px-2 py-0.5 font-mono text-sm font-semibold text-foreground">
-              MERN
-            </span>{" "}
-            ecosystems. Focused on writing clean, maintainable code and building
-            real-world web applications that scale.
+            TypeScript is my go-to — Express on the server, Next.js on the
+            client.
+            <br />
+            Currently building full-stack projects, and open to my first
+            full-time role.
           </p>
 
           {/* Action CTAs */}
@@ -71,20 +64,6 @@ function Banner() {
               Get in touch
               <ArrowUpRight className="size-4 text-foreground-subtle" />
             </Link>
-          </div>
-
-          {/* Quick Technical Stack Indicator */}
-          <div className="pt-4 border-t border-border-subtle">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-foreground-subtle">
-              <span className="text-foreground-muted">Core Focus:</span>
-              <span>Next.js 16</span>
-              <span>•</span>
-              <span>TypeScript</span>
-              <span>•</span>
-              <span>PostgreSQL / MongoDB</span>
-              <span>•</span>
-              <span>Node / Express</span>
-            </div>
           </div>
         </div>
 

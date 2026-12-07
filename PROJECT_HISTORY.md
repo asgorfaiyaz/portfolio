@@ -104,8 +104,9 @@ The portfolio follows an intentional, minimalist, dark-mode-first aesthetic tail
 ### E. Banner / Hero Component (`components/banner/banner.tsx`)
 - High-impact two-column layout (`12-column grid` on desktop, stacked on mobile).
 - Tailored developer copy:
-  - Heading: `"Hi, I'm Faiyaz."` with sub-heading `"In love with Next.js & TypeScript."`.
-  - Narrative: Highlighting `"10+ completed projects"`, `"PERN"`, and `"MERN"` with technical micro-badges.
+  - Badge: `TypeScript Developer`.
+  - Heading: `"Hi, I'm Faiyaz."` with sub-heading stacked on two lines: `"Full Stack Developer."` / `"MERN & PERN."`.
+  - Narrative: `"TypeScript is my go-to — Express on the server, React on the client. I build full-stack apps that are clean, fast, and easy to maintain."` (no project counts or inline stack chips; those moved to About / Skills).
   - CTAs: `"Explore Projects"` (smooth scroll to `#projects`) and `"Get in touch"` (to `#contact`).
   - Core Focus row: Next.js 16, TypeScript, PostgreSQL, MongoDB, Tailwind CSS.
 - **Clean Portrait Presentation** (`public/images/transparent-bg-main.png`):
@@ -114,14 +115,14 @@ The portfolio follows an intentional, minimalist, dark-mode-first aesthetic tail
   - Next.js `<Image>` with `priority` for optimal LCP.
 
 ### F. About Section (`components/about/about.tsx`)
-- Section anchor: `#about`.
-- Personal and technical narrative:
-  - 10+ full-stack projects experience across PERN and MERN stacks with TypeScript.
-  - Focus on clean architecture, type safety, and real-world web application scalability.
-- Bento highlight cards:
-  - `AI-Assisted Engineering`: Accelerating shipping cycles with modern AI workflows.
-  - `Open to Opportunities`: Actively seeking Full Stack or Frontend roles.
-  - `Movies, Series & Fluency`: How watching movies and TV series powers English fluency and natural cross-border communication.
+- Section anchor: `#about`, header badge `01 / About`.
+- Editorial layout chosen after comparing three directions (editorial, chapter cards, terminal log):
+  - Heading: `"Two years of learning."` with muted second line `"One direction: build."`.
+  - 8/4 split: a large type-led statement (`text-xl`→`2xl`, foreground) plus one muted support paragraph, then a mono highlight row (`PERN + MERN`, `10 to 12 hours a day`, `AI-assisted workflow`).
+  - Right rail: four hairline-separated milestones (`2025`, `2026`, `Now`, `Next`) with the current step using the emerald `status-online` pulse.
+- No cards or panels: visual hierarchy comes from type scale, hairline rules, and whitespace.
+- Section footer: `"Ready for the first real team."` plus GitHub / LinkedIn links.
+- Honest positioning for an early-career developer: no unverifiable project counts, no invented job titles.
 
 ### G. Skills & Architecture Section (`components/skills/skills.tsx`)
 - Section anchor: `#skills`.
