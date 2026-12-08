@@ -12,8 +12,8 @@ interface Fact {
 
 const FACTS: Fact[] = [
   {
-    label: "Experience",
-    value: "About two years, self-taught then trained",
+    label: "Background",
+    value: "One year self-taught, then two bootcamps",
   },
   {
     label: "Core stack",
@@ -21,11 +21,11 @@ const FACTS: Fact[] = [
   },
   {
     label: "Training",
-    value: "Programming Hero, Level 1 then Level 2",
+    value: "Programming Hero \u00b7 Batch 14 and Batch 8",
   },
   {
     label: "Learning now",
-    value: "Docker \u00b7 AI agents \u00b7 Claude Code",
+    value: "RAG \u00b7 LangChain \u00b7 AI agents \u00b7 Docker",
   },
   {
     label: "Daily practice",
@@ -50,19 +50,19 @@ const JOURNEY: JourneyStep[] = [
     phase: "Year one",
     title: "Self-taught on YouTube",
     detail:
-      "Free tutorials and small builds, guided by Web Dev Simplified and JavaScript Mastery.",
+      "Free tutorials and small projects, building JavaScript fundamentals before any formal training.",
   },
   {
-    phase: "One year in",
-    title: "Programming Hero, Level 1",
+    phase: "Batch 14",
+    title: "Full-Stack Web Development",
     detail:
-      "Five months of full-stack MERN training, completed with hands-on project work.",
+      "Intensive MERN training, hands-on projects, and eight problem-solving contests.",
   },
   {
-    phase: "Most recently",
-    title: "Level 2, AI Engineering",
+    phase: "Batch 8 · in progress",
+    title: "AI Engineering",
     detail:
-      "Advanced full-stack architecture and AI-assisted engineering, roughly two months in.",
+      "TypeScript-based: PostgreSQL, Drizzle, Docker, LLM apps, RAG, and agents.",
   },
   {
     phase: "Now",
@@ -105,8 +105,8 @@ export function About() {
           </h2>
 
           <p className="text-lg text-foreground-muted leading-relaxed">
-            Almost two years of learning, two bootcamps, and thousands of hours
-            of practice. Here is where that stands.
+            A year of self-teaching, two bootcamps, and a daily build habit.
+            Here is where that stands.
           </p>
         </div>
 
@@ -114,22 +114,23 @@ export function About() {
         <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="max-w-2xl space-y-5 lg:col-span-7">
             <p className="text-base text-foreground-muted leading-relaxed sm:text-lg">
-              My path didn&apos;t start with a computer science degree. Almost
-              two years ago I began learning web development from free
-              tutorials, with Web Dev Simplified and JavaScript Mastery as my
-              first teachers. I spent a full year teaching myself before
-              enrolling anywhere, and that year gave me the skill I lean on
-              most: learning quickly, without someone standing over my shoulder.
+              My path didn&apos;t start with a computer science degree. A year
+              before any formal training, I was learning web development from
+              free tutorials, with Web Dev Simplified and JavaScript Mastery as
+              my first teachers, building small projects and getting the
+              JavaScript fundamentals solid. That year gave me the skill I lean
+              on most: learning quickly, without someone standing over my
+              shoulder.
             </p>
 
             <p className="text-base text-foreground-muted leading-relaxed sm:text-lg">
-              Then came Programming Hero&apos;s Level 1 Full-Stack bootcamp,
-              five months of MERN training and project work. I&apos;m now
-              partway through Level 2: AI Engineering, going deeper into
-              full-stack architecture and AI-assisted development. Alongside it,
-              I&apos;m learning Docker and using Claude Code daily, treating AI
-              as part of a modern workflow rather than a shortcut around the
-              fundamentals.
+              Then came Programming Hero&apos;s Full-Stack Web Development
+              bootcamp (Batch 14): five months of intensive MERN training,
+              hands-on project work, and eight problem-solving contests. I&apos;m
+              now partway through Batch 8, Next Level Software Development with
+              AI Engineering, a TypeScript-based program covering PostgreSQL,
+              Drizzle ORM, and Docker, alongside LLM applications, RAG,
+              LangChain, and AI agents.
             </p>
 
             <figure className="border-l-2 border-border pl-5 pt-1">
