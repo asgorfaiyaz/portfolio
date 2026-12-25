@@ -14,7 +14,11 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "#home", id: "home" },
   { label: "About", href: "#about", id: "about" },
   { label: "Skills", href: "#skills", id: "skills" },
+  { label: "Journey", href: "#journey", id: "journey" },
   { label: "Projects", href: "#projects", id: "projects" },
+  { label: "Blog", href: "#blog", id: "blog" },
+  { label: "Workshop", href: "#workshop", id: "workshop" },
+  { label: "Video", href: "#video-resume", id: "video-resume" },
   { label: "Contact", href: "#contact", id: "contact" },
 ];
 
@@ -64,7 +68,7 @@ export function NavLinks({
             href={href}
             onClick={(e) => handleClick(e, item)}
             className={cn(
-              "relative px-3 py-1.5 text-sm font-medium transition-all duration-200 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "relative px-2.5 py-1.5 text-[13px] font-medium transition-all duration-200 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring",
               isActive
                 ? "text-foreground bg-secondary/70 shadow-sm"
                 : "text-foreground-muted hover:text-foreground hover:bg-muted/40",

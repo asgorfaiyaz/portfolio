@@ -142,6 +142,21 @@ export function About() {
             </figure>
 
             <div className="space-y-2 border-t border-border-subtle pt-5">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-foreground-subtle">
+                The work I enjoy
+              </p>
+              <p className="text-sm text-foreground-muted leading-relaxed sm:text-base">
+                I like owning a feature end to end — shaping a clean interface,
+                designing the API and schema behind it, and then making sure the
+                whole thing holds up when real users touch it. Give me a
+                well-defined problem, a database that needs to stay consistent,
+                or a payment flow that has to be airtight, and I will happily
+                lose track of time on it. I care about readable code, fast
+                feedback, and small details that make a product feel finished.
+              </p>
+            </div>
+
+            <div className="space-y-2 border-t border-border-subtle pt-5">
               <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-foreground-subtle">
                 <Clapperboard className="size-3.5" />
                 Off the clock

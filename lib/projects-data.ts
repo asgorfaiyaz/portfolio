@@ -23,6 +23,7 @@ export interface Project {
     challenge: string;
     solution: string;
   }[];
+  futurePlans: string[];
 }
 
 export const PROJECTS_DATA: Project[] = [
@@ -109,6 +110,12 @@ export const PROJECTS_DATA: Project[] = [
           "Used MongoDB aggregation pipelines with $lookup and $unwind to join collections and compute stats in a single query, paired with server-side pagination.",
       },
     ],
+    futurePlans: [
+      "Add real-time order updates with WebSockets or Server-Sent Events so vendors see incoming orders without refreshing.",
+      "Introduce customer reviews and a rating system that feeds into vendor discovery and search ranking.",
+      "Expand Stripe support to split payments between the platform and vendors, with a full payout ledger.",
+      "Add automated tests for webhook idempotency and role boundaries, plus containerized local setup with Docker Compose.",
+    ],
   },
   {
     slug: "eventhive",
@@ -135,7 +142,7 @@ export const PROJECTS_DATA: Project[] = [
     ],
     liveUrl: "https://event-hive-asgorfaiyaz.onrender.com/api/v1",
     githubUrl: "https://github.com/asgorfaiyaz/event-hive",
-    image: "",
+    image: "/images/projects/eventhive.png",
     architecture: {
       frontend: [
         "API-first project with no bundled UI; consumable by any client",
@@ -185,6 +192,12 @@ export const PROJECTS_DATA: Project[] = [
         solution:
           "Isolated all raw parameterized SQL in a repository layer, with services handling business rules and Zod validating input before it reaches the database.",
       },
+    ],
+    futurePlans: [
+      "Add row-level locking (SELECT ... FOR UPDATE) to make concurrent seat reservations safe under heavy traffic.",
+      "Introduce payment provider integration and a refund workflow tied to booking cancellation.",
+      "Publish OpenAPI documentation and an SDK-ready contract for frontend consumers.",
+      "Add integration tests covering transaction rollbacks, capacity edits, and role-based authorization.",
     ],
   },
   {
@@ -250,6 +263,12 @@ export const PROJECTS_DATA: Project[] = [
         solution:
           "Moved service URLs and credentials into environment variables in .env.local so the app runs locally and on Vercel without committing secrets.",
       },
+    ],
+    futurePlans: [
+      "Add an event calendar view and reminders so members do not miss service activities they joined.",
+      "Support waitlists when an event reaches capacity, with automatic promotion on cancellation.",
+      "Introduce organizer analytics: attendance trends, repeat members, and event categorization insights.",
+      "Move to a unified API contract with typed client generation and optimistic join state.",
     ],
   },
 ];

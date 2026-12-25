@@ -6,16 +6,13 @@ import {
   Layers,
   Server,
   ShieldCheck,
-  Sparkles,
   Terminal,
-  Workflow,
-  Zap,
 } from "lucide-react";
 import {
   SiBetterauth,
   SiClerk,
+  SiDocker,
   SiDrizzle,
-  SiEslint,
   SiExpress,
   SiGit,
   SiMongodb,
@@ -30,6 +27,14 @@ import {
   SiTanstack,
   SiTypescript,
 } from "react-icons/si";
+import { cn } from "@/lib/utils";
+
+type DepthLevel = 2 | 3 | 4 | 5;
+
+interface DepthItem {
+  name: string;
+  level: DepthLevel;
+}
 
 interface SkillCategory {
   id: string;
@@ -37,8 +42,16 @@ interface SkillCategory {
   title: string;
   icon: React.ComponentType<{ className?: string }>;
   description: string;
+  depth: DepthItem[];
   skills: string[];
 }
+
+const LEVEL_LABELS: Record<DepthLevel, string> = {
+  5: "Core",
+  4: "Daily",
+  3: "Working",
+  2: "Exploring",
+};
 
 const SKILL_CATEGORIES: SkillCategory[] = [
   {
@@ -48,6 +61,11 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     icon: Layers,
     description:
       "Crafting reactive, accessible, and high-performance interfaces with modern state management.",
+    depth: [
+      { name: "TypeScript", level: 5 },
+      { name: "React / Next.js", level: 5 },
+      { name: "Tailwind CSS", level: 4 },
+    ],
     skills: [
       "Next.js 16 (App Router)",
       "React",
@@ -66,6 +84,11 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     icon: Server,
     description:
       "Developing resilient server-side services, robust REST APIs, and third-party payment integrations.",
+    depth: [
+      { name: "RESTful APIs", level: 5 },
+      { name: "Node.js / Express", level: 4 },
+      { name: "Stripe Payments", level: 3 },
+    ],
     skills: ["Node.js", "Express.js", "Stripe Payments", "RESTful APIs"],
   },
   {
@@ -75,6 +98,11 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     icon: Database,
     description:
       "Designing relational schemas and document stores with type-safe query builders and migrations.",
+    depth: [
+      { name: "PostgreSQL", level: 4 },
+      { name: "MongoDB", level: 4 },
+      { name: "Drizzle ORM", level: 3 },
+    ],
     skills: ["PostgreSQL", "MongoDB", "Mongoose", "Drizzle ORM"],
   },
   {
@@ -84,6 +112,11 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     icon: ShieldCheck,
     description:
       "Securing user identities and leveraging modern development environments to ship with speed.",
+    depth: [
+      { name: "Git & GitHub", level: 5 },
+      { name: "Better Auth / Clerk", level: 3 },
+      { name: "Docker / AI Agents", level: 2 },
+    ],
     skills: ["Better Auth", "Clerk", "Git & GitHub"],
   },
 ];
@@ -110,7 +143,42 @@ const SKILL_ICONS: Record<
   "Better Auth": SiBetterauth,
   Clerk: SiClerk,
   "Git & GitHub": SiGit,
+  "Docker / AI Agents": SiDocker,
 };
+
+function DepthMeter({ item }: { item: DepthItem }) {
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-xs font-medium text-foreground">
+          {item.name}
+        </span>
+        <span className="font-mono text-[10px] uppercase tracking-wider text-foreground-subtle">
+          {LEVEL_LABELS[item.level]}
+        </span>
+      </div>
+      <div
+        className="grid grid-cols-5 gap-1"
+        role="img"
+        aria-label={`${item.name}: ${LEVEL_LABELS[item.level]} proficiency (${item.level} of 5)`}
+      >
+        {Array.from({ length: 5 }).map((_, i) => (
+          <span
+            key={i}
+            className={cn(
+              "h-1.5 rounded-full",
+              i < item.level
+                ? item.level === 2
+                  ? "bg-foreground-subtle/60"
+                  : "bg-foreground/80"
+                : "bg-border-subtle",
+            )}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function Skills() {
   return (
@@ -123,11 +191,11 @@ export function Skills() {
             className="border-border bg-surface-raised/80 px-3 py-1 text-xs text-foreground-muted"
           >
             <Terminal className="size-3.5 text-foreground-subtle" />
-            <span>02 / Skills & Architecture</span>
+            <span>02 / Skills &amp; Architecture</span>
           </Badge>
 
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl sm:leading-[1.15]">
-            Technologies & tools I build with daily.
+            Technologies &amp; tools I build with daily.
           </h2>
 
           <p className="text-lg text-foreground-muted leading-relaxed">
@@ -163,12 +231,19 @@ export function Skills() {
                   <p className="mt-2 text-sm text-foreground-muted leading-relaxed">
                     {category.description}
                   </p>
+
+                  {/* Graphical Depth Meters */}
+                  <div className="mt-6 space-y-3 border-t border-border-subtle pt-5">
+                    {category.depth.map((item) => (
+                      <DepthMeter key={item.name} item={item} />
+                    ))}
+                  </div>
                 </div>
 
                 {/* Skill Pills */}
                 <div className="mt-6 flex flex-wrap gap-2 pt-4 border-t border-border-subtle">
                   {category.skills.map((skill) => {
-                    const SkillIcon = SKILL_ICONS[skill] ?? Code2;
+                    const SkillIcon = SKILL_ICONS[skill] ?? Boxes;
 
                     return (
                       <span
@@ -185,6 +260,10 @@ export function Skills() {
             );
           })}
         </div>
+
+        <p className="mt-6 font-mono text-[11px] text-foreground-subtle">
+          Depth bars reflect day-to-day working focus, not years of experience.
+        </p>
       </div>
     </section>
   );

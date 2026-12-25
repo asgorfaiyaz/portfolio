@@ -20,7 +20,7 @@ export function Projects() {
               className="border-border bg-surface-raised/80 px-3 py-1 text-xs text-foreground-muted"
             >
               <Terminal className="size-3.5 text-foreground-subtle" />
-              <span>03 / Featured Projects</span>
+              <span>04 / Featured Projects</span>
             </Badge>
           </div>
 

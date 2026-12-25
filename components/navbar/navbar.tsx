@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { ExternalLink } from "lucide-react";
+import { Download } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { NavLogo } from "./nav-logo";
 import { NavLinks, NAV_ITEMS } from "./nav-links";
@@ -18,9 +18,11 @@ export function Navbar() {
   const isHomePage = pathname === "/";
   const scrollSpySection = useScrollSpy(isHomePage ? SECTION_IDS : [], 120);
 
-  // When viewing project detail pages or projects subroutes, activate "projects" tab
+  // Keep the matching tab active on detail routes.
   const activeSection = pathname.startsWith("/projects")
     ? "projects"
+    : pathname.startsWith("/blog")
+    ? "blog"
     : isHomePage
     ? scrollSpySection
     : "";
@@ -43,7 +45,7 @@ export function Navbar() {
         </div>
 
         {/* Center: Desktop Nav Links Pill Container */}
-        <div className="hidden md:flex items-center rounded-full border border-border/60 bg-surface-raised/40 p-1 backdrop-blur-md">
+        <div className="hidden lg:flex items-center rounded-full border border-border/60 bg-surface-raised/40 p-1 backdrop-blur-md">
           <NavLinks activeSection={activeSection} />
         </div>
 
@@ -53,15 +55,14 @@ export function Navbar() {
 
           <a
             href="/resume.pdf"
-            target="_blank"
-            rel="noreferrer"
+            download="Asgor-Faiyaz-Resume.pdf"
             className={buttonVariants({
               variant: "default",
               size: "sm",
               className: "hidden sm:inline-flex items-center gap-1.5 font-medium shadow-none",
             })}
           >
-            <ExternalLink className="size-3.5 opacity-80" />
+            <Download className="size-3.5 opacity-80" />
             <span>Resume</span>
           </a>
 

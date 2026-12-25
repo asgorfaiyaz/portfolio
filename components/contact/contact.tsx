@@ -14,11 +14,12 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { FaWhatsapp } from "react-icons/fa";
+import { SITE } from "@/lib/site-data";
 
-const EMAIL_ADDRESS = "asgorfaiyaz@gmail.com";
-const PHONE_NUMBER = "01889445355";
-const TEL_URI = "tel:+8801889445355";
-const WHATSAPP_URI = "https://wa.me/8801889445355";
+const EMAIL_ADDRESS = SITE.email;
+const PHONE_NUMBER = SITE.phone;
+const TEL_URI = SITE.telUri;
+const WHATSAPP_URI = SITE.whatsappUri;
 
 const INQUIRY_TYPES = [
   "Full-time Role",
@@ -127,7 +128,7 @@ export function Contact() {
             className="border-border bg-surface-raised/80 px-3 py-1 text-xs text-foreground-muted"
           >
             <Terminal className="size-3.5 text-foreground-subtle" />
-            <span>04 / Contact &amp; Connect</span>
+            <span>08 / Contact &amp; Connect</span>
           </Badge>
         </div>
 

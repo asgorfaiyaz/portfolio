@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { SITE } from "@/lib/site-data";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -9,8 +10,15 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Full Stack Developer | Portfolio",
-  description: "Full stack developer portfolio focused on high-performance web systems, architecture, and craftsmanship.",
+  title: `${SITE.name} | ${SITE.designation} · ${SITE.subtitle}`,
+  description:
+    "Portfolio of Asgor Faiyaz, a TypeScript Full Stack Developer building MERN and PERN applications with clean architecture, secure payments, and end-to-end type safety.",
+  openGraph: {
+    title: `${SITE.name} | ${SITE.designation}`,
+    description:
+      "Full stack developer portfolio: projects, field notes, interactive workshop, video resume, and contact.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

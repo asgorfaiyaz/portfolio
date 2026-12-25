@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Terminal } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download, Terminal } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { SocialLinks } from "@/components/social-links";
+import { SITE } from "@/lib/site-data";
 
 function Banner() {
   return (
@@ -18,7 +20,7 @@ function Banner() {
             className="border-border bg-surface-raised/80 px-3 py-1 text-xs text-foreground-muted"
           >
             <Terminal className="size-3.5 text-foreground-subtle" />
-            <span>TypeScript Developer</span>
+            <span>{SITE.designation} · TypeScript</span>
           </Badge>
 
           <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-6xl sm:leading-[1.1]">
@@ -53,17 +55,48 @@ function Banner() {
               <ArrowDown className="size-4" />
             </Link>
 
-            <Link
-              href="#contact"
+            <a
+              href={SITE.resumePath}
+              download={SITE.resumeFileName}
               className={buttonVariants({
                 variant: "outline",
                 size: "lg",
                 className: "font-medium gap-2 border-border",
               })}
             >
+              <Download className="size-4 text-foreground-subtle" />
+              <span>Download Resume</span>
+            </a>
+
+            <a
+              href={SITE.resumePath}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-medium text-foreground-muted underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
+            >
+              View PDF
+              <ArrowUpRight className="size-3" />
+            </a>
+
+            <Link
+              href="#contact"
+              className={buttonVariants({
+                variant: "ghost",
+                size: "lg",
+                className: "font-medium gap-2 text-foreground-muted hover:text-foreground",
+              })}
+            >
               Get in touch
               <ArrowUpRight className="size-4 text-foreground-subtle" />
             </Link>
+          </div>
+
+          {/* Social Profiles */}
+          <div className="space-y-3 pt-2">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-foreground-subtle">
+              Find me online
+            </p>
+            <SocialLinks />
           </div>
         </div>
 

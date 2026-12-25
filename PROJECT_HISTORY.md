@@ -3,7 +3,7 @@
 > **Project**: Full Stack Developer Portfolio (SPA)  
 > **Target Audience**: Technical Recruiters, Engineering Managers, Clients  
 > **Brand / Name**: Faiyaz (`faiyaz.dev`)  
-> **Last Updated**: October 2026
+> **Last Updated**: December 2026
 
 ---
 
@@ -180,16 +180,22 @@ The portfolio follows an intentional, minimalist, dark-mode-first aesthetic tail
 
 ## 5. Completed vs. Upcoming Feature Roadmap
 
-- [x] **Hero Section**: High-impact two-column layout, developer copy, direct portrait presentation, action buttons.
-- [x] **About Me Section**: Full stack narrative, bento highlights (`AI-Assisted Engineering`, `Open to Opportunities`).
-- [x] **Skills & Architecture Matrix**: 4-domain technical grid (Frontend, Backend, Databases, Auth & Tooling).
+- [x] **Hero Section**: High-impact two-column layout, designation badge, portrait, `Download Resume` (one-click) + `View PDF`, and social profile buttons.
+- [x] **About Me Section**: Full stack narrative, programming journey, the work I enjoy, off-the-clock hobbies, quote, and fact sheet.
+- [x] **Skills & Architecture Matrix**: 4-domain technical grid with brand icons, categorized pills, and segmented graphical depth meters.
+- [x] **Education & Experience (`#journey`, `components/journey/`)**: Honest timeline of self-taught year, Programming Hero Batch 14 (MERN) and Batch 8 (AI Engineering, in progress), plus independent full-stack project experience and availability.
 - [x] **Featured Projects & Case Studies**:
-  - Full projects with architecture breakdowns (**Pulseboard**, **Kuro Commerce**, **SyncSpace**, **DevStack**, **FitLog**, **Productify**).
+  - Three deployed projects (**PizzaHub**, **EventHive**, **Elevate Social**) with screenshots (including generated `/images/projects/eventhive.png`).
+  - Detail pages include stack architecture, description, live + GitHub links, challenges & solutions, and **Potential Improvements & Future Plans**.
   - Next.js 16 Suspense-wrapped dynamic detail routes (`/projects/[slug]`).
-  - Route-aware universal navigation with automatic active tab handling and home-anchor routing.
-- [x] **Contact Section & Footer**:
-  - Minimalist terminal contact form, direct email copy button with copied feedback, and social link badges (GitHub, LinkedIn, Twitter/X, Email).
-  - Clean obsidian footer with smooth back-to-top trigger.
+- [x] **Blog / Field Notes (`#blog`, `lib/blog-data.ts`, `app/blog/`)**: Three real-life first-person stories with dedicated article pages (`/blog/[slug]`) and a `/blog` index.
+- [x] **Unique Section — The Workshop (`#workshop`, `components/workshop/`)**: Interactive typeable terminal (`help`, `whoami`, `stack`, `now`, `projects`, `journey`, `contact`, `clear`) with command history plus a "Currently" triptych.
+- [x] **Video Resume (`#video-resume`, `components/video-resume/`)**: 1:50 (under 2 min) interactive captioned cut covering designation, 30-second work journey, what I've learned, and future plans; chapter navigation and full transcript toggle; auto-switches to native `<video>` when `public/video/video-resume.mp4` is added.
+- [x] **Navigation & Footer**:
+  - Responsive navbar with all 9 section anchors (desktop pill at `lg+`, drawer below `lg`) and route-aware active tab handling.
+  - Resume download in navbar, mobile drawer, hero, and video section.
+  - Social links (GitHub, LinkedIn, X/Twitter, YouTube) centralized in `lib/site-data.ts`.
+  - Minimalist terminal contact form, copyable email/phone, WhatsApp launcher, and obsidian footer.
 - [ ] **Optional Polish & Additions**:
-  - Optional custom resume PDF asset placed at `public/resume.pdf`.
+  - Record and place `public/video/video-resume.mp4` for a spoken video resume.
   - Analytics integration or email dispatch provider (e.g., Resend / Formspree) if remote webhook desired.

@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   Boxes,
   CheckCircle2,
+  Compass,
   ExternalLink,
   Terminal,
   Wrench,
@@ -315,6 +316,30 @@ async function ProjectDetailContent({ params }: ProjectPageProps) {
                   </div>
                 </div>
               ))}
+            </div>
+          </section>
+
+          {/* Potential Improvements & Future Plans */}
+          <section className="space-y-6">
+            <div className="flex items-center gap-2">
+              <Compass className="size-5 text-foreground-subtle" />
+              <h3 className="text-xl font-bold tracking-tight text-foreground">
+                Potential Improvements &amp; Future Plans
+              </h3>
+            </div>
+
+            <div className="rounded-2xl border border-border bg-card/60 p-6 backdrop-blur-xs">
+              <ul className="space-y-3.5">
+                {project.futurePlans.map((plan) => (
+                  <li
+                    key={plan}
+                    className="flex items-start gap-3 text-sm text-foreground-muted leading-relaxed"
+                  >
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-status-online" />
+                    <span>{plan}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
 

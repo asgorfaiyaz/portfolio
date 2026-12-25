@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Terminal, ExternalLink } from "lucide-react";
+import { Menu, X, Terminal, Download } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { NAV_ITEMS, type NavItem } from "./nav-links";
 import { cn } from "@/lib/utils";
@@ -62,7 +62,7 @@ export function MobileNav({ activeSection }: MobileNavProps) {
   };
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       {/* Toggle Button using shadcn Button */}
       <Button
         variant="ghost"
@@ -78,7 +78,7 @@ export function MobileNav({ activeSection }: MobileNavProps) {
       {/* Overlay Backdrop */}
       {isOpen && (
         <div
-          className="fixed inset-0 top-16 z-40 bg-background/80 backdrop-blur-md transition-opacity"
+          className="fixed inset-0 top-16 z-40 bg-background/80 backdrop-blur-md transition-opacity lg:hidden"
           onClick={() => setIsOpen(false)}
           aria-hidden="true"
         />
@@ -87,7 +87,7 @@ export function MobileNav({ activeSection }: MobileNavProps) {
       {/* Mobile Drawer Panel */}
       <div
         className={cn(
-          "fixed inset-x-4 top-20 z-50 rounded-2xl border border-border bg-card/95 p-6 shadow-2xl backdrop-blur-xl transition-all duration-300 ease-out md:hidden",
+          "fixed inset-x-4 top-20 z-50 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-border bg-card/95 p-6 shadow-2xl backdrop-blur-xl transition-all duration-300 ease-out lg:hidden",
           isOpen
             ? "translate-y-0 opacity-100 pointer-events-auto"
             : "-translate-y-4 opacity-0 pointer-events-none"
@@ -139,8 +139,7 @@ export function MobileNav({ activeSection }: MobileNavProps) {
         <div className="mt-6 flex flex-col gap-2 pt-4 border-t border-border-subtle">
           <a
             href="/resume.pdf"
-            target="_blank"
-            rel="noreferrer"
+            download="Asgor-Faiyaz-Resume.pdf"
             onClick={() => setIsOpen(false)}
             className={buttonVariants({
               variant: "default",
@@ -148,8 +147,8 @@ export function MobileNav({ activeSection }: MobileNavProps) {
               className: "w-full justify-center gap-2 font-medium",
             })}
           >
-            <ExternalLink className="size-4" />
-            <span>Resume</span>
+            <Download className="size-4" />
+            <span>Download Resume</span>
           </a>
 
           <Link

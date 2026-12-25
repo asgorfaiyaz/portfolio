@@ -4,13 +4,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUp, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FaGithub, FaLinkedin, FaYoutube } from "react-icons/fa";
+import { SocialLinks } from "@/components/social-links";
 
 const FOOTER_LINKS = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
+  { label: "Journey", href: "#journey" },
   { label: "Projects", href: "#projects" },
+  { label: "Blog", href: "#blog" },
+  { label: "Workshop", href: "#workshop" },
+  { label: "Video", href: "#video-resume" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -88,35 +92,7 @@ export function Footer() {
 
           {/* Socials & Back to Top */}
           <div className="flex items-center gap-3">
-            <Link
-              href="https://github.com/asgorfaiyaz"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub Profile"
-              className="flex size-8 items-center justify-center rounded-lg border border-border bg-surface-raised/60 text-foreground-muted transition-colors hover:border-border-hover hover:text-foreground"
-            >
-              <FaGithub className="size-3.5" />
-            </Link>
-
-            <Link
-              href="https://www.linkedin.com/in/asgorfaiyaz"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profile"
-              className="flex size-8 items-center justify-center rounded-lg border border-border bg-surface-raised/60 text-foreground-muted transition-colors hover:border-border-hover hover:text-foreground"
-            >
-              <FaLinkedin className="size-3.5" />
-            </Link>
-
-            <Link
-              href="https://youtube.com/asgorfaiyaz"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Twitter / X Profile"
-              className="flex size-8 items-center justify-center rounded-lg border border-border bg-surface-raised/60 text-foreground-muted transition-colors hover:border-border-hover hover:text-foreground"
-            >
-              <FaYoutube className="size-3.5" />
-            </Link>
+            <SocialLinks variant="icons" />
 
             <Button
               type="button"
